@@ -54,11 +54,15 @@
       "Tests/SwiftAIXAITests/XAIChatProviderTests.swift",
       "Tests/SwiftAIXAITests/XAIProviderTests.swift",
       "Tests/SwiftAIXAITests/XAIRealtimeModelTests.swift",
+      "Tests/SwiftAIXAITests/XAIReleasedResponsesTests.swift",
       "Tests/SwiftAIXAITests/XAIResponsesInputUpstreamParityTests.swift",
       "Tests/SwiftAIXAITests/XAIResponsesUpstreamParityTests.swift",
       "Tests/SwiftAIXAITests/XAISocketTestSupport.swift"
     ],
-    "resources": []
+    "resources": [
+      "Tests/SwiftAIXAITests/Fixtures/xai-mcp-tool.1.chunks.txt",
+      "Tests/SwiftAIXAITests/Fixtures/xai-mcp-tool.1.json"
+    ]
   },
   "differences": [
     {

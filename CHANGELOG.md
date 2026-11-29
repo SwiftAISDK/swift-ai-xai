@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0
+## 1.5.0
 
-- Align the provider request identity with @ai-sdk/xai 5.0.48 after comparing source, declarations and matching-release tests against 5.0.46. Offline validation passed: node Scripts/test-packages.mjs (56 packages, 3672 owning tests and 1760 compatibility tests), generation, tooling, isolation, and version selection. See Docs/Archive/WeeklyUpstreamAudit20261122.md for retained gaps. Paid provider calls were skipped.
-  Compatibility: Source-compatible request-header update. Requires SwiftAIOpenAICompatible 1.4.0 for the public image model conformance introduced in Core 1.6.0.
+- Hosted X search and MCP tool calls retain their provider JSON arguments in unary and streaming Responses results. Grok Responses uses per-model reasoning efforts and accepts large completion events with repeated image content. Reviewed npm @ai-sdk/xai 5.0.48 to 5.0.52. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.
+  Compatibility: The deprecated native Chat Completions shim keeps its existing portable reasoning mapping. The Responses changes require the Swift OpenAI release for this pass for the new shared tool lifecycle and event budget. Existing tool selectors remain available.
