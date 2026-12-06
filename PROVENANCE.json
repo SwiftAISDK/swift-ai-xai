@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-xai",
-  "version": "1.5.0",
-  "releaseID": "weekly-upstream-20261129",
+  "version": "1.6.0",
+  "releaseID": "weekly-upstream-20261206",
   "source": {
-    "commit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
-    "baseCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+    "commit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+    "baseCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
     "workingTree": false,
-    "inputsSHA256": "7b87daacc31cbe46864627971576e9bbc663756ee41617776d89e8f269e36151"
+    "inputsSHA256": "88a3578f186faee06c0e0a35568011f2f5dc3dace80922669b8772a51934a37a"
   },
   "dependencies": [
     {
       "package": "swift-ai-core",
-      "from": "1.6.0"
+      "from": "1.9.0"
     },
     {
       "package": "swift-ai-openai",
@@ -25,22 +25,22 @@
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261129",
-      "notes": "Hosted X search and MCP tool calls retain their provider JSON arguments in unary and streaming Responses results. Grok Responses uses per-model reasoning efforts and accepts large completion events with repeated image content. Reviewed npm @ai-sdk/xai 5.0.48 to 5.0.52. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
-      "compatibility": "The deprecated native Chat Completions shim keeps its existing portable reasoning mapping. The Responses changes require the Swift OpenAI release for this pass for the new shared tool lifecycle and event budget. Existing tool selectors remain available."
+      "id": "weekly-upstream-20261206",
+      "notes": "Support URL image responses, xAI Files storage, per-image file metadata and warnings for unsupported batch storage or URL requests. Upstream evidence reviewed against @ai-sdk/xai 5.0.57.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-xai",
   "upstream": [
     {
       "name": "@ai-sdk/xai",
-      "reviewedVersion": "5.0.52",
+      "reviewedVersion": "5.0.57",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.xAI`, `XAIResponses.swift`, `XAIResponsesBatchLanguageModel.swift`, `XAITools`, `XAIImageModel`, `XAIVideoModel`, `XAIProviderTests.swift`, `ProviderGroupBUpstreamParity20260831Tests.swift`; 2026-11-29 delta: Docs/Archive/WeeklyUpstreamAudit20261129.json",
+      "evidence": "`AIProviders.xAI`, `XAIResponses.swift`, `XAIResponsesBatchLanguageModel.swift`, `XAITools`, `XAIImageModel`, `XAIVideoModel`, `XAIProviderTests.swift`, `ProviderGroupBUpstreamParity20260831Tests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-o6jcJJaMdPIt//HwfeTKKuCCsIfY3eygKxydGOncaXikdpdHGzRL9tFjuBC7BZsnGsVdsT6AX0Q1uy/vitmZxQ==",
-      "sourceRef": "npm:@ai-sdk/xai@5.0.52",
-      "testRef": "0411a13df36b20bf6c67c82c1056e99d0e48257b",
+      "archiveIntegrity": "sha512-29uh+clwhezh1kwtGrXVsAMEp8e0S/j27NIbxH6q0435pOzKc4UXpkdVfS3QW9xpNgliYFhnx5UxxJiNuJObAA==",
+      "sourceRef": "npm:@ai-sdk/xai@5.0.57",
+      "testRef": "eb1102fb5db5a9b28a7b6d33047dced080bac82b",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
@@ -51,7 +51,7 @@
         "TranscriptionModelV4",
         "VideoModelV4"
       ],
-      "contractReview": "2026-11-29 examined published source, wire and declaration changes against the exact release test files. See Docs/Archive/WeeklyUpstreamAudit20261129.json for translated cases, unchanged coverage and limits."
+      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -70,7 +70,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Porting/map.json",
-      "sha256": "93681ff4478bde091560b45901f1abbd4b0fbb2d09e047e1d4c0711f5f70ca04"
+      "sha256": "78a981fc1bdf6a282d8340229900a624fe4380f95c3a80000813ae41f420e323"
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/README.md",
@@ -93,12 +93,16 @@
       "sha256": "3f78d53154d1e1b1b3a4af0c171a5fc39ac17115acf00801e0d858ce12b1ee7e"
     },
     {
+      "canonicalPath": "Packages/swift-ai-xai/Sources/SwiftAIXAI/PublishedModelCapabilities.swift",
+      "sha256": "20c7114eb39fc3fa34735ce0ad0e2bb5ba331fcfb399b69a4b829e33394857ab"
+    },
+    {
       "canonicalPath": "Packages/swift-ai-xai/Sources/SwiftAIXAI/XAIModels.swift",
-      "sha256": "0a822ca62b063a8f8534ca6883d8e40bb1ce1cca449d29f2a1c06dc242091339"
+      "sha256": "62d10f7ea2a0a844d441dcb4a8aee58e29dfacbb2241018209cad42abb09a2ec"
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Sources/SwiftAIXAI/XAIProvider.swift",
-      "sha256": "4403d21a37019bbf4b2c806cc6a2d5dec35e41aaa316d51c71c1ea08390f8a1d"
+      "sha256": "728ed196a4618cad0b4f9bdbacc7b7ce1ff129521e508314f6ccbc94f4cc5df6"
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Sources/SwiftAIXAI/XAIRealtimeModel.swift",
@@ -110,7 +114,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Sources/SwiftAIXAI/XAIResponsesBatchLanguageModel.swift",
-      "sha256": "edb4658d365b7858122986e18bc1ccc2d1951336c334dac3ce831029f93f87a6"
+      "sha256": "44ac97c51e2507b025ad1184ebac90e63ea118101eb7e39cfba9085dedc91658"
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Sources/SwiftAIXAI/XAIResponsesOptions.swift",
@@ -149,12 +153,16 @@
       "sha256": "743cca4e36432cc2a6e199a931ab0707448fa9a40baf30bc872283ddbfa5c3ad"
     },
     {
+      "canonicalPath": "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIImageStorageUpstreamTests.swift",
+      "sha256": "85006dbeb4214e96723dd884c0f9b0ed527582ae89b56c3ba7911db2fd4ed28e"
+    },
+    {
       "canonicalPath": "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIProviderTests.swift",
-      "sha256": "d28298fbc3ec85f482c41eebcd8933cf14512036869428e9bf55dbb15d02c677"
+      "sha256": "fe707b7d6c51fa359d6c08c8f224b122d2a3cfe38eccae8b5790f07cfb74a41d"
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIRealtimeModelTests.swift",
-      "sha256": "c50a92e94126dbf7ce431b545fe88b0a0e04d07a993b8e1eaf543e7290ca1ce1"
+      "sha256": "23ca1f3d51de6eda37dff8c7aa04ca11bb9a0ae441df982e7a094a3069554a5a"
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIReleasedResponsesTests.swift",
