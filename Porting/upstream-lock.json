@@ -3,13 +3,13 @@
   "packages": [
     {
       "name": "@ai-sdk/xai",
-      "reviewedVersion": "5.0.57",
+      "reviewedVersion": "5.0.62",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.xAI`, `XAIResponses.swift`, `XAIResponsesBatchLanguageModel.swift`, `XAITools`, `XAIImageModel`, `XAIVideoModel`, `XAIProviderTests.swift`, `ProviderGroupBUpstreamParity20260831Tests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
+      "evidence": "`AIProviders.xAI`, `XAIResponses.swift`, `XAIResponsesBatchLanguageModel.swift`, `XAITools`, `XAIImageModel`, `XAIVideoModel`, `XAIProviderTests.swift`, `ProviderGroupBUpstreamParity20260831Tests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-29uh+clwhezh1kwtGrXVsAMEp8e0S/j27NIbxH6q0435pOzKc4UXpkdVfS3QW9xpNgliYFhnx5UxxJiNuJObAA==",
-      "sourceRef": "npm:@ai-sdk/xai@5.0.57",
-      "testRef": "eb1102fb5db5a9b28a7b6d33047dced080bac82b",
+      "archiveIntegrity": "sha512-DPYzIVvep2ySqD1aZ4fSMMdHO8JeQmQ6lqna0i05p/4CdHbazzPwZoQ6xovIjMZrnJhr335rAD9iP4Vh3nQLLw==",
+      "sourceRef": "npm:@ai-sdk/xai@5.0.62",
+      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
@@ -20,7 +20,7 @@
         "TranscriptionModelV4",
         "VideoModelV4"
       ],
-      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
+      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/xai request identity to 5.0.62."
     }
   ]
 }

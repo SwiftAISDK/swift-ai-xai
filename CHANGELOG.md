@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.6.0
+## 1.6.1
 
-- Support URL image responses, xAI Files storage, per-image file metadata and warnings for unsupported batch storage or URL requests. Upstream evidence reviewed against @ai-sdk/xai 5.0.57.
-  Compatibility: Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0.
+- Refresh the xAI request identity to 5.0.62 and validate known Responses usage fields while preserving nested extensions in raw usage.
+  Compatibility: Normalized token counts and full provider usage are available on unary results and the final streaming part. Malformed known count fields follow the existing decode-error path.
