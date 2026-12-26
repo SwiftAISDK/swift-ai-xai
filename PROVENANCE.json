@@ -1,46 +1,46 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-xai",
-  "version": "1.6.1",
-  "releaseID": "weekly-upstream-20261213",
+  "version": "1.7.0",
+  "releaseID": "weekly-upstream-20261226",
   "source": {
-    "commit": "3952c6803df060bf4bbf729b0908717f1228a11b",
-    "baseCommit": "3952c6803df060bf4bbf729b0908717f1228a11b",
+    "commit": "de4bb67254b318779294899983b4e5a98763f260",
+    "baseCommit": "de4bb67254b318779294899983b4e5a98763f260",
     "workingTree": false,
-    "inputsSHA256": "f7b6b85f01b82b790b836c46ecfdfcb546ac740f0ac3cef007baba4143dfd606"
+    "inputsSHA256": "424cac97e85355c293be45c1bcdd3ef6a08b370de9a384694957c29e7a03ae53"
   },
   "dependencies": [
     {
       "package": "swift-ai-core",
-      "from": "1.9.0"
+      "from": "2.0.0"
     },
     {
       "package": "swift-ai-openai",
-      "from": "1.6.0"
+      "from": "1.9.0"
     },
     {
       "package": "swift-ai-openai-compatible",
-      "from": "1.4.0"
+      "from": "1.5.0"
     }
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261213",
-      "notes": "Refresh the xAI request identity to 5.0.62 and validate known Responses usage fields while preserving nested extensions in raw usage.",
-      "compatibility": "Normalized token counts and full provider usage are available on unary results and the final streaming part. Malformed known count fields follow the existing decode-error path."
+      "id": "weekly-upstream-20261226",
+      "notes": "Expose Grok Imagine Video 1.5 Lite and refresh model capabilities.",
+      "compatibility": "Requires SwiftAI core 2.0.0. Lite omits keyframe and last-frame controls."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-xai",
   "upstream": [
     {
       "name": "@ai-sdk/xai",
-      "reviewedVersion": "5.0.62",
+      "reviewedVersion": "5.0.70",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.xAI`, `XAIResponses.swift`, `XAIResponsesBatchLanguageModel.swift`, `XAITools`, `XAIImageModel`, `XAIVideoModel`, `XAIProviderTests.swift`, `ProviderGroupBUpstreamParity20260831Tests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-xai/Porting/map.json and the package test suite. Matching-release comparison for 5.0.62 to 5.0.70.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-DPYzIVvep2ySqD1aZ4fSMMdHO8JeQmQ6lqna0i05p/4CdHbazzPwZoQ6xovIjMZrnJhr335rAD9iP4Vh3nQLLw==",
-      "sourceRef": "npm:@ai-sdk/xai@5.0.62",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-d1dIpkwehWCsEoE9iPeJpMKuo6VHFkBoSUAYDqSOSh7q0kGYs4hBle3YtZZSsZcJ6Y2BSiwhJrB7crE5TnL5GA==",
+      "sourceRef": "npm:@ai-sdk/xai@5.0.70",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
@@ -51,7 +51,7 @@
         "TranscriptionModelV4",
         "VideoModelV4"
       ],
-      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/xai request identity to 5.0.62."
+      "contractReview": "Route Grok Imagine Video 1.5 Lite with 1080p support and warnings for keyframes and last_frame. Drop realtime video input, validate client secret responses and preserve typed HTTP errors and raw Grok 4.7 usage."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -94,7 +94,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Sources/SwiftAIXAI/PublishedModelCapabilities.swift",
-      "sha256": "a8a431c3095b92c05e29d5e1b67d08581742e573059eab6ebe00e686cf7e56f7"
+      "sha256": "f65aebb78840f172ae11de5b819a8e5ea2de4298a822507f31fe1fb18c809ae2"
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Sources/SwiftAIXAI/XAIModels.swift",
@@ -102,11 +102,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Sources/SwiftAIXAI/XAIProvider.swift",
-      "sha256": "1f17fdee54109471cd59d64c5a97c6b74e9208ffee490593425186eead47e265"
+      "sha256": "f53aaea18e908b35c40051e3a95ea4e1d77a8628e2c245c33833492268401d12"
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Sources/SwiftAIXAI/XAIRealtimeModel.swift",
-      "sha256": "17efc739fddb37c5fbb7ce976764712740f2f0f063068ff567b8811ec0bcc896"
+      "sha256": "d9d9dbc3b0fa35c80af16f7bc253d30faf413f2b77a5b32cbf7ebb7c38c28504"
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Sources/SwiftAIXAI/XAIResponses.swift",
@@ -158,11 +158,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIProviderTests.swift",
-      "sha256": "74e67e3d4f86cf6ac7b064fb785c105acfa0306f9116c411bf647f4bdef9e332"
+      "sha256": "2a15283a05c3f942e1eecd784e550abc35c929998c9caef21954627c629c5f99"
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIRealtimeModelTests.swift",
-      "sha256": "e9d642b85f3ad3ddda7c8cc3ca3f8193957041de2211889aac213d3eeac3a567"
+      "sha256": "9e193ebbaa60fd70b214ba49bd160bdc01c81924af9f86cba905a435c92ca143"
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIReleasedResponsesTests.swift",
@@ -178,7 +178,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIResponsesUsageReleaseTests.swift",
-      "sha256": "cb18aa317c0fdfd571731adf36f6189153de1a445c2b6fa2f06e488f37726874"
+      "sha256": "adb267e5d595c344df161de4ae86e3fe066cc1b4de13408f3a8108b90a5a1289"
     },
     {
       "canonicalPath": "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAISocketTestSupport.swift",
